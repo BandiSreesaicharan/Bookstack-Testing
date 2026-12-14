@@ -1,0 +1,45 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database dumps and backups
+*.sql
+*.sql.gz
+backups/
+
+# Docker persistent data
+data/
+volumes/
+mysql-data/
+bookstack-data/
+
+# Local Docker overrides
+docker-compose.override.yml
+compose.override.yaml
+
+# Application logs
+*.log
+logs/
+
+# PHP dependencies
+vendor/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
