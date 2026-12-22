@@ -1,0 +1,53 @@
+name: BookStack CD
+
+on:
+  workflow_run:
+    workflows:
+      - "BookStack CI"
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+
+  delivery:
+    name: Package BookStack for Delivery
+
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout tested repository version
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Create delivery package
+        run: |
+          git archive --format=tar.gz \
+            --output="$RUNNER_TEMP/bookstack-$(git rev-parse --short HEAD).tar.gz" \
+            HEAD
+
+      - name: Verify delivery package
+        run: |
+          ls -lh "$RUNNER_TEMP"/bookstack-*.tar.gz
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: bookstack-delivery
+          path: ${{ runner.temp }}/bookstack-*.tar.gz
+          retention-days: 14
+          if-no-files-found: error
