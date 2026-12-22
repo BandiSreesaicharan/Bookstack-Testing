@@ -36,6 +36,8 @@ esbuild-meta.json
 /*.zip
 /storage/logs/*.log
 
+
+
 # Environment variables and credentials
 .env
 .env.*
@@ -51,10 +53,16 @@ secrets/
 # Database dumps and backups
 *.sql
 *.sql.gz
+
 /backups/
 
 # Docker persistent data
 /data/
+
+backups/
+
+# Docker persistent data
+data/
 volumes/
 mysql-data/
 bookstack-data/
